@@ -1,88 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 230 25% 12%;
+    --palette-black: 0 0% 7%;
+    --palette-white: 0 0% 100%;
+    --palette-blue: 221 83% 53%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 230 25% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 25% 12%;
-
-    --primary: 235 65% 35%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 230 25% 12%;
-
-    --muted: 220 15% 92%;
-    --muted-foreground: 220 10% 46%;
-
-    --accent: 174 62% 40%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 235 65% 35%;
-
+    --background: var(--palette-white);
+    --foreground: var(--palette-black);
+    --card: var(--palette-white);
+    --card-foreground: var(--palette-black);
+    --popover: var(--palette-white);
+    --popover-foreground: var(--palette-black);
+    --primary: var(--palette-blue);
+    --primary-foreground: var(--palette-white);
+    --secondary: var(--palette-white);
+    --secondary-foreground: var(--palette-black);
+    --muted: var(--palette-white);
+    --muted-foreground: var(--palette-black);
+    --accent: var(--palette-blue);
+    --accent-foreground: var(--palette-white);
+    --destructive: var(--palette-black);
+    --destructive-foreground: var(--palette-white);
+    --border: var(--palette-black);
+    --input: var(--palette-black);
+    --ring: var(--palette-blue);
+    --sidebar-background: var(--palette-white);
+    --sidebar-foreground: var(--palette-black);
+    --sidebar-primary: var(--palette-blue);
+    --sidebar-primary-foreground: var(--palette-white);
+    --sidebar-accent: var(--palette-blue);
+    --sidebar-accent-foreground: var(--palette-white);
+    --sidebar-border: var(--palette-black);
+    --sidebar-ring: var(--palette-blue);
     --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 235 65% 35%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 174 62% 40%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 235 65% 35%;
   }
 
   .dark {
-    --background: 230 25% 8%;
-    --foreground: 220 15% 92%;
-
-    --card: 230 20% 12%;
-    --card-foreground: 220 15% 92%;
-
-    --popover: 230 20% 12%;
-    --popover-foreground: 220 15% 92%;
-
-    --primary: 235 65% 55%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 230 15% 18%;
-    --secondary-foreground: 220 15% 92%;
-
-    --muted: 230 15% 18%;
-    --muted-foreground: 220 10% 55%;
-
-    --accent: 174 62% 48%;
-    --accent-foreground: 230 25% 8%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 230 15% 20%;
-    --input: 230 15% 20%;
-    --ring: 235 65% 55%;
-
-    --sidebar-background: 230 25% 10%;
-    --sidebar-foreground: 220 15% 92%;
-    --sidebar-primary: 235 65% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 62% 48%;
-    --sidebar-accent-foreground: 230 25% 8%;
-    --sidebar-border: 230 15% 18%;
-    --sidebar-ring: 235 65% 55%;
+    --background: var(--palette-black);
+    --foreground: var(--palette-white);
+    --card: var(--palette-black);
+    --card-foreground: var(--palette-white);
+    --popover: var(--palette-black);
+    --popover-foreground: var(--palette-white);
+    --primary: var(--palette-blue);
+    --primary-foreground: var(--palette-white);
+    --secondary: var(--palette-black);
+    --secondary-foreground: var(--palette-white);
+    --muted: var(--palette-black);
+    --muted-foreground: var(--palette-white);
+    --accent: var(--palette-blue);
+    --accent-foreground: var(--palette-white);
+    --destructive: var(--palette-white);
+    --destructive-foreground: var(--palette-black);
+    --border: var(--palette-white);
+    --input: var(--palette-white);
+    --ring: var(--palette-blue);
+    --sidebar-background: var(--palette-black);
+    --sidebar-foreground: var(--palette-white);
+    --sidebar-primary: var(--palette-blue);
+    --sidebar-primary-foreground: var(--palette-white);
+    --sidebar-accent: var(--palette-blue);
+    --sidebar-accent-foreground: var(--palette-white);
+    --sidebar-border: var(--palette-white);
+    --sidebar-ring: var(--palette-blue);
   }
 }
 
@@ -102,15 +85,15 @@
 
 @layer utilities {
   .glass {
-    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+    @apply bg-card/60 backdrop-blur-xl border border-border/15;
   }
 
   .glass-strong {
-    @apply bg-card/80 backdrop-blur-2xl border border-border/60;
+    @apply bg-card/80 backdrop-blur-2xl border border-border/20;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    @apply text-primary;
   }
 
   .glow-primary {

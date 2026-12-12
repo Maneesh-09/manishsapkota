@@ -3,6 +3,12 @@ import { useRef, useState } from "react";
 import { ExternalLink, Github, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import populationImage from "@/assets/nepal-population.png.asset.json";
+import votingImage from "@/assets/digital-voting.png.asset.json";
+import flightImage from "@/assets/sapkota-flight.png.asset.json";
+import ecommerceImage from "@/assets/ecommerce-redesign.png.asset.json";
+import dashboardImage from "@/assets/saas-dashboard.png.asset.json";
+import socialImage from "@/assets/social-platform.png.asset.json";
 
 const projects = [
   {
@@ -10,42 +16,42 @@ const projects = [
     desc: "A real-time population statistics tracker for Nepal, showing live population data, growth rates, and demographic trends. Built with a clean dark UI featuring dynamic counters and interactive data visualization.",
     tech: ["React", "TypeScript", "Tailwind CSS", "API Integration"],
     color: "from-primary/20 to-accent/20",
-    image: "/images/project-nepal-population.png",
+    image: populationImage.url,
   },
   {
     title: "Digital Voting Nepal",
     desc: "A secure digital voting platform for Nepal enabling voter verification through National ID. Features include transparent ballot casting, real-time results, and end-to-end encryption for democratic elections.",
     tech: ["React", "TypeScript", "Authentication", "Security"],
     color: "from-accent/20 to-primary/20",
-    image: "/images/project-digital-voting.png",
+    image: votingImage.url,
   },
   {
     title: "Sapkota Flight",
     desc: "A flight booking application for domestic and international flights in Nepal. Features include route search, date selection, passenger management, and a beautiful hero section showcasing Nepal's mountain scenery.",
     tech: ["React", "TypeScript", "Tailwind CSS", "UX Design"],
     color: "from-primary/20 to-accent/10",
-    image: "/images/project-sapkota-flight.png",
+    image: flightImage.url,
   },
   {
     title: "E-Commerce Platform Redesign",
     desc: "End-to-end UX redesign of a multi-category e-commerce platform. Reworked the product discovery, cart, and checkout flows, introduced a modular design system, and improved conversion through clearer hierarchy and accessible components.",
     tech: ["Figma", "UX Research", "Design System", "React"],
     color: "from-primary/20 to-accent/20",
-    image: "/placeholder.svg",
+    image: ecommerceImage.url,
   },
   {
     title: "SaaS Dashboard",
     desc: "Analytics dashboard for a B2B SaaS product with real-time KPIs, customizable widgets, and role-based views. Focused on information density, responsive layouts, and a calm dark-mode UI for long working sessions.",
     tech: ["React", "TypeScript", "Data Visualization", "UI/UX"],
     color: "from-accent/20 to-primary/20",
-    image: "/placeholder.svg",
+    image: dashboardImage.url,
   },
   {
     title: "Mobile-First Social Platform",
     desc: "A social platform designed mobile-first with gesture-driven navigation, infinite feeds, and rich media posts. Prioritized performance, offline-friendly states, and an accessible component library across iOS and Android web.",
     tech: ["React", "Mobile UX", "Prototyping", "Accessibility"],
     color: "from-primary/20 to-accent/10",
-    image: "/placeholder.svg",
+    image: socialImage.url,
   },
 ];
 
@@ -81,11 +87,12 @@ const ProjectsSection = () => {
               onClick={() => setSelected(p)}
               className="glass rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
-              <div className="h-44 overflow-hidden">
+              <div className="aspect-video overflow-hidden bg-secondary">
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <div className="p-6">
@@ -108,6 +115,9 @@ const ProjectsSection = () => {
 
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         <DialogContent className="glass-strong sm:max-w-lg">
+          {selected && (
+            <img src={selected.image} alt={selected.title} className="w-full aspect-video object-contain rounded-lg bg-secondary" />
+          )}
           <DialogHeader>
             <DialogTitle className="font-heading text-xl">{selected?.title}</DialogTitle>
             <DialogDescription>{selected?.desc}</DialogDescription>
