@@ -1,51 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Send, ZoomIn, ZoomOut, RotateCcw, X } from "lucide-react";
-import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
+import { ArrowDown, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-const STORAGE_KEY = "hero-avatar-zoom-state";
-
-type ZoomState = { scale: number; positionX: number; positionY: number };
-
-const DEFAULT_STATE: ZoomState = { scale: 1, positionX: 0, positionY: 0 };
-
-const loadState = (): ZoomState => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
-    const parsed = JSON.parse(raw);
-    if (
-      typeof parsed?.scale === "number" &&
-      typeof parsed?.positionX === "number" &&
-      typeof parsed?.positionY === "number"
-    ) {
-      return parsed;
-    }
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_STATE;
-};
-
 const HeroSection = () => {
   const [open, setOpen] = useState(false);
-  const [zoomState, setZoomState] = useState<ZoomState>(DEFAULT_STATE);
-
-  useEffect(() => {
-    setZoomState(loadState());
-  }, []);
-
-  const persist = (state: ZoomState) => {
-    setZoomState(state);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      /* ignore */
-    }
-  };
-
   const scrollTo = (href: string) => {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -66,8 +26,6 @@ const HeroSection = () => {
           aria-label="Open profile photo"
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.5 }}
           className="mx-auto mb-8 w-32 h-32 rounded-full bg-gradient-to-br from-primary to-accent p-1 block cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background"
         >
@@ -136,82 +94,25 @@ const HeroSection = () => {
         <DialogContent className="max-w-3xl p-0 border-border bg-background/95 backdrop-blur-xl [&>button]:hidden">
           <DialogTitle className="sr-only">Profile photo</DialogTitle>
           <DialogDescription className="sr-only">
-            Zoom and pan the profile photo. Use the controls to zoom in, zoom out, or reset.
+            Portrait of Manish Sapkota.
           </DialogDescription>
-          <TransformWrapper
-            key={open ? "open" : "closed"}
-            initialScale={zoomState.scale}
-            initialPositionX={zoomState.positionX}
-            initialPositionY={zoomState.positionY}
-            minScale={1}
-            maxScale={5}
-            doubleClick={{ mode: "toggle", step: 1.5 }}
-            wheel={{ step: 0.15 }}
-            pinch={{ step: 5 }}
-            onTransform={(_, state) =>
-              persist({
-                scale: state.scale,
-                positionX: state.positionX,
-                positionY: state.positionY,
-              })
-            }
-          >
-            {({ zoomIn, zoomOut, resetTransform }) => (
-              <div className="relative">
-                <TransformComponent
-                  wrapperClass="!w-full !h-[70vh] rounded-lg bg-muted/30"
-                  contentClass="!w-full !h-full flex items-center justify-center"
-                >
-                  <img
-                    src="/images/manish-avatar.jpeg"
-                    alt="Manish Sapkota"
-                    className="max-w-full max-h-full object-contain select-none"
-                    draggable={false}
-                  />
-                </TransformComponent>
-
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-border bg-background/80 backdrop-blur-md px-2 py-1 shadow-lg">
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => zoomOut()}
-                    aria-label="Zoom out"
-                    className="rounded-full"
-                  >
-                    <ZoomOut className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => resetTransform()}
-                    aria-label="Reset zoom"
-                    className="rounded-full"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => zoomIn()}
-                    aria-label="Zoom in"
-                    className="rounded-full"
-                  >
-                    <ZoomIn className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  className="absolute top-3 right-3 rounded-full bg-background/80 backdrop-blur-md border border-border"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            )}
-          </TransformWrapper>
+          <div className="relative flex h-[70vh] items-center justify-center rounded-lg bg-muted/30 p-4">
+            <img
+              src="/images/manish-avatar.jpeg"
+              alt="Manish Sapkota"
+              className="max-w-full max-h-full object-contain select-none"
+              draggable={false}
+            />
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+              className="absolute top-3 right-3 rounded-full bg-background/80 backdrop-blur-md border border-border"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </section>
